@@ -1,21 +1,34 @@
-{
-  "project": "hotd0g-pwnd",
-  "platform": "ios",
-  "github": {
-    "owner": "idoya2689-stack",
-    "repo": "hotd0g-pwnd"
-  },
-  "provider": "github",
-  "codemagic": {},
-  "bitrise": {},
-  "ios": {
-    "path": "poc",
-    "bundleId": "com.c12n.hotd0g"
-  },
-  "flutter": {
-    "watch": {}
-  },
-  "reactNative": {},
-  "kmp": {},
-  "mobai": {}
+﻿{
+    "project":  "hotd0g-pwnd",
+    "platform":  "ios",
+    "github":  {
+                   "owner":  "idoya2689-stack",
+                   "repo":  "hotd0g-pwnd"
+               },
+    "provider":  "github",
+    "codemagic":  {
+
+                  },
+    "bitrise":  {
+
+                },
+    "ios":  {
+                "path":  "poc",
+                "bundleId":  "com.c12n.hotd0g",
+                "scheme":  "hotd0g"
+            },
+    "flutter":  {
+                    "watch":  {
+
+                              }
+                },
+    "reactNative":  {
+
+                    },
+    "kmp":  {
+
+            },
+    "mobai":  {
+
+              }
 }
