@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 struct LootItem {
     let kind: String
@@ -32,13 +32,13 @@ final class ContainerHarvester {
     func harvest() -> [LootItem] {
         var out: [LootItem] = []
 
-        if nyx_hd_connect() != 0 {
-            // hotd0g shim not present — fall back to own-container only
+        if hd_connect() != 0 {
+            // hotd0g shim not present â€” fall back to own-container only
         }
         defer { nyx_hd_disconnect() }
 
         for root in roots {
-            _ = nyx_hd_grant(root)
+            _ = hd_fid_grant(root)
             guard let containers = try? FileManager.default.contentsOfDirectory(atPath: root) else { continue }
 
             for container in containers {
