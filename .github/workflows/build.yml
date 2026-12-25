@@ -1,0 +1,49 @@
+name: Build Unsigned IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Find Xcode project
+        id: findproj
+        run: |
+          PROJ=$(find . -name '*.xcodeproj' -maxdepth 3 | head -1)
+          echo "project=$PROJ" >> $GITHUB_OUTPUT
+          SCHEME=$(xcodebuild -list -project "$PROJ" | awk '/Schemes:/{flag=1;next}/^$/{flag=0}flag' | head -1 | xargs)
+          echo "scheme=$SCHEME" >> $GITHUB_OUTPUT
+          echo "Found project: $PROJ"
+          echo "Found scheme: $SCHEME"
+
+      - name: Build with xcodebuild
+        run: |
+          xcodebuild -project "${{ steps.findproj.outputs.project }}" \
+            -scheme "${{ steps.findproj.outputs.scheme }}" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath /tmp/hotd0g-build \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          APP=$(find /tmp/hotd0g-build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          echo "Found app: $APP"
+          cp -R "$APP" Payload/
+          zip -r AuraTunnel-unsigned.ipa Payload/
+          ls -la AuraTunnel-unsigned.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: AuraTunnel-unsigned.ipa
