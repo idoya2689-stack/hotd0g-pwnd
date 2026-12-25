@@ -1,0 +1,17 @@
+﻿name: hotd0g
+options:
+  bundleIdPrefix: com.c12n
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  hotd0g:
+    type: application
+    platform: iOS
+    sources:
+      - path: hotd0g
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.c12n.hotd0g
+        INFOPLIST_FILE: hotd0g/Info.plist
+        SWIFT_OBJC_BRIDGING_HEADER: hotd0g/Bridging-Header.h
+        CODE_SIGNING_ALLOWED: NO

@@ -6,6 +6,12 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Install xcodegen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: |
+          cd poc
+          xcodegen generate
       - name: Build unsigned .app
         script: |
           xcodebuild -project poc/hotd0g.xcodeproj \
