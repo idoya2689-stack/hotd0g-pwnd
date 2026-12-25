@@ -32,11 +32,9 @@ final class ContainerHarvester {
     func harvest() -> [LootItem] {
         var out: [LootItem] = []
 
-        if hd_connect() != 0 {
+        if hd_connect() != nil {
             // hotd0g shim not present â€” fall back to own-container only
         }
-        defer { nyx_hd_disconnect() }
-
         for root in roots {
             _ = hd_fid_grant(root)
             guard let containers = try? FileManager.default.contentsOfDirectory(atPath: root) else { continue }
@@ -208,3 +206,4 @@ final class ContainerHarvester {
         return try? Data(contentsOf: URL(fileURLWithPath: path))
     }
 }
+
